@@ -1,7 +1,7 @@
 import pytest
 from datetime import date
 from exceptions import ValidationError, UnderageDriverError, VehicleUnavailableError
-from models import VehicleCategory, VehicleStatus
+from models import VehicleCategory, VehicleStatus, Customer
 from services import RentalPricingEngine, RentalFleetManager
 
 @pytest.mark.parametrize("category,base_rate,days,expected", [
@@ -16,7 +16,7 @@ def test_rental_pricing_matrix(category, base_rate, days, expected, economy_car,
     assert price == expected
 
 def test_underage_driver_rejection(economy_car):
-    teen_customer = Customer(full_name="Minor", birth_date=date(2007, 1, 1))
+    teen_customer = Customer(full_name="Minor", birth_date=date(date.today().year - 19, 1, 1))
     manager = RentalFleetManager()
     manager.register_vehicle(economy_car)
 
