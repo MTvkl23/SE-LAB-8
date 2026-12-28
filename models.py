@@ -9,6 +9,7 @@ class VehicleCategory(Enum):
     SEDAN = "sedan"
     SUV = "suv"
     LUXURY = "luxury"
+    ELECTRIC = "electric"
 
 class VehicleStatus(Enum):
     AVAILABLE = "available"
