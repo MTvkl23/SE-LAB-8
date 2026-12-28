@@ -11,7 +11,8 @@ class RentalPricingEngine:
         VehicleCategory.ECONOMY: 1.0,
         VehicleCategory.SEDAN: 1.3,
         VehicleCategory.SUV: 1.7,
-        VehicleCategory.LUXURY: 2.5
+        VehicleCategory.LUXURY: 2.5,
+        VehicleCategory.ELECTRIC: 1.5
     }
 
     YOUNG_DRIVER_AGE_THRESHOLD = 25
