@@ -2,6 +2,9 @@ import pytest
 from datetime import date
 from models import Vehicle, Customer, VehicleCategory, VehicleStatus
 
+def birth_date_for_age(age: int) -> date:
+    return date(date.today().year - age, 1, 1)
+
 @pytest.fixture
 def economy_car():
     return Vehicle(
