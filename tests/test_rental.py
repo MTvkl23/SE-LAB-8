@@ -44,3 +44,8 @@ def test_dispatch_and_return_cycle(economy_car, adult_driver):
     assert deposit_refund == contract.security_deposit
     assert economy_car.status == VehicleStatus.AVAILABLE
     assert economy_car.mileage_km == 10250
+
+def test_missing_license(fleet_manager):
+    driver = Customer(license_number="  ", birth_date=birth_date_for_age(30))
+    with pytest.raises(ValidationError):
+        fleet_manager.dispatch_rental(next(iter(fleet_manager.fleet)), driver, 1)

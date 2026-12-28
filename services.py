@@ -62,6 +62,9 @@ class RentalFleetManager:
         if customer.age < self.MINIMUM_AGE_LIMIT:
             raise UnderageDriverError(f"Customer must be at least {self.MINIMUM_AGE_LIMIT} years old.")
 
+        if not customer.license_number.strip():
+            raise ValidationError("Driver license number is required.!!!!")
+
         vehicle = self.fleet.get(vehicle_id)
         if not vehicle:
             raise ValidationError("Vehicle not found in fleet.")
