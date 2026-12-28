@@ -16,7 +16,7 @@ class RentalPricingEngine:
     }
 
     YOUNG_DRIVER_AGE_THRESHOLD = 25
-    YOUNG_DRIVER_SURCHARGE_PER_DAY = 18.0
+    YOUNG_DRIVER_SURCHARGE_PER_DAY = 25.0
     MONTHLY_DISCOUNT_FACTOR = 0.75
 
     @classmethod
