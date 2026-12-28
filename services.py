@@ -50,7 +50,11 @@ class RentalFleetManager:
         self.contracts: List[RentalContract] = []
 
     def register_vehicle(self, vehicle: Vehicle) -> None:
-        if vehicle.license_plate in [v.license_plate for v in self.fleet.values()]:
+        plate = vehicle.license_plate.replace(" ", "").upper()
+        if not plate:
+            raise ValidationError("License plate is required.")
+        vehicle.license_plate = plate
+        if plate in [v.license_plate for v in self.fleet.values()]:
             raise ValidationError(f"Plate {vehicle.license_plate} already registered.")
         self.fleet[vehicle.id] = vehicle
 
