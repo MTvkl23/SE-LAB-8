@@ -49,5 +49,6 @@ class RentalContract:
     daily_price: float = 0.0
     total_amount: float = 0.0
     security_deposit: float = 200.0
+    damage_fee: float = 0.0
     is_active: bool = True
     start_time: datetime = field(default_factory=datetime.utcnow)

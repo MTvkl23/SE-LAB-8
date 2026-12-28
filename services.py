@@ -95,6 +95,8 @@ class RentalFleetManager:
 
         refund = contract.security_deposit
         if excess_damage:
+            contract.damage_fee = contract.security_deposit
+            vehicle.status = VehicleStatus.MAINTENANCE
             refund = 0.0
 
         return refund
