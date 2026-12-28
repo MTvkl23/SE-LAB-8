@@ -17,6 +17,7 @@ class RentalPricingEngine:
 
     YOUNG_DRIVER_AGE_THRESHOLD = 25
     YOUNG_DRIVER_SURCHARGE_PER_DAY = 25.0
+    MONTHLY_DISCOUNT_FACTOR = 0.75
 
     @classmethod
     def calculate_rental_price(cls, vehicle: Vehicle, customer: Customer, days: int) -> float:
@@ -28,7 +29,7 @@ class RentalPricingEngine:
 
         # Duration-based discount
         if days >= 30:
-            daily_rate *= 0.80  # 20% monthly discount
+            daily_rate *= cls.MONTHLY_DISCOUNT_FACTOR  # 25% monthly discount
         elif days >= 7:
             daily_rate *= 0.90  # 10% weekly discount
 
