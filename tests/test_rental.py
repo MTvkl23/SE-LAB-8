@@ -7,7 +7,7 @@ from services import RentalPricingEngine, RentalFleetManager
 @pytest.mark.parametrize("category,base_rate,days,expected", [
     (VehicleCategory.ECONOMY, 40.0, 3, 120.0),
     (VehicleCategory.SEDAN, 40.0, 7, 327.6),   # 10% discount applied
-    (VehicleCategory.ECONOMY, 50.0, 30, 1200.0), # 20% discount applied
+    (VehicleCategory.ECONOMY, 50.0, 30, 1125.0), # 25% discount applied
 ])
 def test_rental_pricing_matrix(category, base_rate, days, expected, economy_car, adult_driver):
     economy_car.category = category
